@@ -1,16 +1,74 @@
 ---
+import HomeLayout from "../layouts/HomeLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<HomeLayout title="">
+  <div class="container pt-3">
+    <a href="/home">
+      <img
+        class="profile-img img-fluid"
+        src="/images/doodle400x400.png"
+        alt="doodle"
+      />
+    </a>
+    <h1 style="margin-bottom: 2px">hilmihisham</h1>
+    <h2>
+      <small class="text-muted">MUHAMMAD HILMI BADROL HISHAM.</small>
+    </h2>
+    <p>
+      A coder for fun (and living, currently), blog writer without reader, and
+      I've graduated!
+      <br />
+      <span>_____</span>
+    </p>
+    <div class="text-link">
+      <a href="mailto:mail@hilmihisham.com">mail@hilmihisham.com</a>
+      <br />
+      <a href="/home">
+        <span style="font-size: 120%; text-decoration-line: underline; text-decoration-color: #ffa63e;">
+          HOME
+        </span>
+      </a>
+      <span style="font-size: 125%; font-weight: bold; color: white">
+        {" "}
+        &#183;{" "}
+      </span>
+      <a href="/projects">CODE REPOSITORY</a>
+      <span style="font-size: 125%; font-weight: bold; color: white">
+        {" "}
+        &#183;{" "}
+      </span>
+      <a href="/resume">R&Eacute;SUM&Eacute;</a>
+      <span style="font-size: 125%; font-weight: bold; color: white">
+        {" "}
+        &#183;{" "}
+      </span>
+      <a href="/blog">#text</a>
+      <span style="font-size: 125%; font-weight: bold; color: white">
+        {" "}
+        &#183;{" "}
+      </span>
+      <a href="/cuaca">
+        <i class="fa-solid fa-poo-storm"></i>&nbsp;&nbsp;CUACA
+      </a>
+    </div>
+    <br />
+    <div class="contact-info">
+      <a href="https://github.com/hilmihisham" target="_blank">
+        <i class="fab fa-github-alt"></i>
+      </a>
+      <span style="font-size: 250%; color: white"> &#183; </span>
+      <a href="https://www.linkedin.com/in/hilmihisham/" target="_blank">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <span style="font-size: 250%; color: white"> &#183; </span>
+      <a href="https://hilmihisham.tumblr.com" target="_blank">
+        <i class="fab fa-tumblr"></i>
+      </a>
+      <span style="font-size: 250%; color: white"> &#183; </span>
+      <a href="https://www.instagram.com/hilmihisham/" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+  </div>
+</HomeLayout>
