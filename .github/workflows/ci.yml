@@ -59,6 +59,6 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Temporary: routes not migrated yet. Remove each one as its page lands
-          # (blog in #18, cuaca in #19).
-          args: --offline --no-progress --root-dir ./site/dist --exclude 'dist/(blog|cuaca)' './site/dist/**/*.html'
+          # (cuaca in #19).
+          args: --offline --no-progress --root-dir ./site/dist --exclude 'dist/cuaca' './site/dist/**/*.html'
           fail: true

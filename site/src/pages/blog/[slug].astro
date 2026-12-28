@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import MarkdownShadow from "../../components/MarkdownShadow.astro";
+import { formatBlogDate } from "../../lib/blog";
+import "../../styles/layout-blog.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title}>
+  <PageHeader slot="header" id="intro-blog" title={post.data.title}>
+    <h3 class="my-4">hilmihisham | {formatBlogDate(post.data.date)}</h3>
+  </PageHeader>
+
+  <section class={`${post.data.section} sectionblogpost`}>
+    <div class="container">
+      <MarkdownShadow>
+        <Content />
+      </MarkdownShadow>
+    </div>
+  </section>
+</BaseLayout>
