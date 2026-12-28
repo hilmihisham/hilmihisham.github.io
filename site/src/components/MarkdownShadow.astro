@@ -1,0 +1,19 @@
+---
+// Same styles zero-md used inside its shadow root on the old blog posts.
+const markdownStyle = `
+h1, h2, h3, h4, h5, h6 { font-family: 'Bitter', serif; margin-bottom: 0%; padding-bottom: 10px; border-bottom: 1px dashed #8a1d00; }
+p, li, a { font-family: 'Ubuntu', sans-serif; font-size: 100%; }
+a:hover { cursor: pointer; color: #cc2c00; }
+img { width: 100%; border-radius: 15px; }
+pre { padding: 16px; background-color: rgb(171, 201, 219); overflow-x: auto; border-radius: 5px; }
+code { background-color: rgb(171, 201, 219); padding: .2em .4em; font-size: 110%; word-wrap: break-word; }
+pre code { padding: 0; }
+`;
+---
+
+<div class="markdown-host">
+  <template shadowrootmode="open">
+    <style set:html={markdownStyle}></style>
+    <slot />
+  </template>
+</div>

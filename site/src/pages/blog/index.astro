@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { formatBlogDate } from "../../lib/blog";
+import "../../styles/layout-blog.css";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="blog">
+  <PageHeader slot="header" id="intro-blog" title="#text">
+    <h2 class="my-4">
+      i wrote stuff.. |{" "}
+      <a href="https://hilmihisham.tumblr.com/" target="_blank">
+        <i class="fab fa-tumblr"></i>
+      </a>
+    </h2>
+  </PageHeader>
+
+  {posts.map((post) => (
+    <section class={`${post.data.section} sectionblogpost`}>
+      <div class="container text-center">
+        <a href={`/blog/${post.id}`}>
+          <h1 class="textblog">{post.data.title}</h1>
+        </a>
+        <p class="blogdate">{formatBlogDate(post.data.date)}</p>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

@@ -30,3 +30,20 @@ To preview the built site as Cloudflare Workers serves it:
 npm run build
 npx wrangler dev --port 8787
 ```
+
+### Writing a blog post
+
+1. Create a Markdown file in [site/src/content/blog/](site/src/content/blog/), named like `004-short-title.md`. The file name becomes the URL: `/blog/004-short-title`.
+2. Start the file with frontmatter:
+
+   ```md
+   ---
+   title: "#004: Your post title."
+   date: 2026-01-01
+   section: sectionblog1
+   ---
+   ```
+
+   `section` sets the post's background color on the index. It accepts `sectionblog1`, `sectionblog2`, or `sectionblog3`.
+3. Put images in `site/public/images/blog/004/` and link them with root paths, for example `![Alt text](/images/blog/004/screenshot.png)`.
+4. Check the post with `npm run dev` and open `http://localhost:4321/blog/004-short-title`.
