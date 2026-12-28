@@ -1,0 +1,38 @@
+---
+import "../styles/mdb.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "../styles/styles-project.css";
+import Head from "../components/Head.astro";
+import Navbar from "../components/Navbar.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} />
+  </head>
+  <body>
+    <Navbar />
+    <slot name="header" />
+    <main class="main">
+      <slot />
+      <section class="sectionend3">
+        <div class="container">
+          <ContactLinks />
+        </div>
+      </section>
+    </main>
+    <Footer />
+    <script>
+      import "bootstrap/dist/js/bootstrap.bundle.min.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<header>
+  <div id={id} class="view">
+    <div class="mask rgba-teal-light">
+      <div class="container-fluid d-flex align-items-center justify-content-center h-100">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-md-10">
+            <h1 class="pt-5 mb-2">{title}</h1>
+            <slot />
+            <div id="downarrow">&#8595;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.getElementById("downarrow")?.addEventListener("click", () => {
+    window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+  });
+</script>
