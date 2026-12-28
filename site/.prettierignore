@@ -4,4 +4,5 @@ node_modules
 .wrangler
 test-results
 playwright-report
+src/styles
 package-lock.json

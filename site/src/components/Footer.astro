@@ -1,0 +1,13 @@
+<footer id="footer">
+  <p>
+    Copyright <i class="far fa-copyright"></i>{" "}
+    <span id="footerCopyrightYear">{new Date().getFullYear()}</span> | Muhammad
+    Hilmi Badrol Hisham
+  </p>
+</footer>
+
+<script>
+  // Refresh the year in the browser, in case the page was built in an earlier year.
+  const year = document.getElementById("footerCopyrightYear");
+  if (year) year.textContent = String(new Date().getFullYear());
+</script>

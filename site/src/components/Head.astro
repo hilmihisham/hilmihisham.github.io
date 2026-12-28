@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css?family=Bitter:700|Ubuntu"
+  rel="stylesheet"
+/>
+<script
+  src="https://kit.fontawesome.com/83b0cc3964.js"
+  crossorigin="anonymous"
+></script>
+<link rel="shortcut icon" href="/favicon.png" />
+<title>{title} | hilmihisham</title>
