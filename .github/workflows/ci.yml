@@ -58,5 +58,5 @@ jobs:
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --no-progress --root-dir ./site/dist './site/dist/**/*.html'
+          args: --offline --no-progress --root-dir ./site/dist/client './site/dist/client/**/*.html'
           fail: true
