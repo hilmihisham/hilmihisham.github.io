@@ -71,13 +71,33 @@ import "bootstrap-icons/font/bootstrap-icons.min.css";
         </a>
       </p>
       <h2 class="sectiontext">Update</h2>
-      <p class="pt-3">
-        30/12/2026: I'm updating my whole site to use Astro framework, and thus
-        this page is also being migrated from plain HTML and JavaScript to Astro
-        components. Those details written above might not fully reflect the
-        current implementation, this page is not a simple HTML page anymore
-        haha.
-      </p>
+      <ul class="pt-3">
+        <li>
+          30/12/2026: Migrated the page (and the whole site) to Astro framework.
+          <ul>
+            <li>
+              I'm updating my whole site to use Astro framework, and thus this
+              page is also being migrated from plain HTML and JavaScript to
+              Astro components. Those details written above might not fully
+              reflect the current implementation, this page is not a simple HTML
+              page anymore haha.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Further improvements:
+          <ul>
+            <li>
+              Created a route at `/api/cuaca/forecast` for fetching weather
+              forecast data from the Weather API.
+            </li>
+            <li>
+              Successful results are cached for 30 minutes. A repeat search was
+              a cache hit in the local preview.
+            </li>
+          </ul>
+        </li>
+      </ul>
     </div>
   </section>
 

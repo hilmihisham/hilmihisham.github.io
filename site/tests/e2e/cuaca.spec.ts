@@ -19,7 +19,7 @@ const days = [
   },
 ];
 
-const API = /api\.data\.gov\.my\/weather\/forecast/;
+const API = /\/api\/cuaca\/forecast/;
 
 // Set per test to decide how the mocked API responds.
 let apiMode: "ok" | "abort" | "rate-limited" = "ok";

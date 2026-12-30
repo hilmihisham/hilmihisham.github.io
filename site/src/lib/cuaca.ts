@@ -36,9 +36,13 @@ export async function fetchForecast(
   city: string,
   fetchImpl: typeof fetch = fetch,
 ): Promise<ForecastResult> {
-  const url = buildForecastUrl(city);
+  const url = buildForecastUrl(city); // to show original API URL under weekly weather table
   try {
-    const response = await fetchImpl(url);
+    // use our local API endpoint instead of calling the government API directly
+    const response = await fetchImpl(
+      `/api/cuaca/forecast?city=${encodeURIComponent(city)}`,
+    );
+
     // 429 is the API's rate limit, so it gets its own message.
     if (response.status === 429) {
       return { ok: false, message: MESSAGES.rateLimited };
