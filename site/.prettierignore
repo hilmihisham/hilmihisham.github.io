@@ -7,3 +7,4 @@ playwright-report
 src/styles
 src/content
 package-lock.json
+worker-configuration.d.ts
