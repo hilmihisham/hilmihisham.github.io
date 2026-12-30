@@ -58,7 +58,5 @@ jobs:
       - name: Check internal links
         uses: lycheeverse/lychee-action@v2
         with:
-          # Temporary: routes not migrated yet. Remove each one as its page lands
-          # (cuaca in #19).
-          args: --offline --no-progress --root-dir ./site/dist --exclude 'dist/cuaca' './site/dist/**/*.html'
+          args: --offline --no-progress --root-dir ./site/dist './site/dist/**/*.html'
           fail: true

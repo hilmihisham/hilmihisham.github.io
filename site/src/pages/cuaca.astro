@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CuacaApp from "../components/CuacaApp.tsx";
+import CuacaSubtitle from "../components/CuacaSubtitle.tsx";
+import "../styles/layout-base.css";
+import "bootstrap-icons/font/bootstrap-icons.min.css";
+---
+
+<BaseLayout title="cuaca">
+  <PageHeader slot="header" id="intro-cuaca" title="MALAYSIA WEATHER FORECAST">
+    <CuacaSubtitle client:load />
+  </PageHeader>
+
+  {/* client:only: the postcode package is CommonJS and breaks the server build with client:load. */}
+  <CuacaApp client:only="react" />
+
+  <section class="section4">
+    <div class="container">
+      <h2 class="sectiontext">Intro</h2>
+      <ul class="pt-3">
+        <li>
+          I was bored one day, and decided to casually googled up "fun coding
+          idea to do over the weekend".
+        </li>
+        <li>
+          The main idea was just to get a weather forecast, but after I found a
+          Weather API by Malaysian government, I saw the need to use city name
+          to get a more useful data.
+        </li>
+        <li>
+          Thus, I added another idea on top to get city name from postcode
+          number.
+        </li>
+      </ul>
+      <h2 class="sectiontext">Outtro</h2>
+      <ul class="pt-3">
+        <li>
+          My main objective is cleared: I did this over some holiday that I got.
+        </li>
+        <li>
+          I thought of using some other tools/techs, but I prioritize on
+          finishing the project (using whatever things that I have) rather than
+          testing new stuff.
+        </li>
+        <li>
+          I didn't touch Bootstrap (HTML) and JavaScript for a while, but I
+          google and read the documents for a while and I was ready to put my
+          ideas on solving this project into code.
+          <ul>
+            <li>
+              I admit that my memory wasn't great. I did not remember most of
+              the functionality of a programming language.
+            </li>
+            <li>
+              But what I can showcase here is my good understading on how to
+              utilize documents to get to my expected result. This also shows my
+              good adaptability towards any programming language - I've left my
+              website (HTML, CSS, JS) untouched for around 2 years, but I still
+              able to pick it up and write new things within short period of
+              time.
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <h2 class="sectiontext">Blog post</h2>
+      <p class="pt-3">
+        For more story:{" "}
+        <a href="/blog/003-cuaca-build">
+          # 003: Building a weather forecast app.
+        </a>
+      </p>
+      <h2 class="sectiontext">Update</h2>
+      <p class="pt-3">
+        30/12/2026: I'm updating my whole site to use Astro framework, and thus
+        this page is also being migrated from plain HTML and JavaScript to Astro
+        components. Those details written above might not fully reflect the
+        current implementation, this page is not a simple HTML page anymore
+        haha.
+      </p>
+    </div>
+  </section>
+
+  <section class="section1">
+    <div class="container">
+      <h2 class="sectiontext">Reference</h2>
+      <p class="pt-3">
+        Weather API:{" "}
+        <a href="https://developer.data.gov.my/realtime-api/weather">
+          https://developer.data.gov.my/realtime-api/weather
+        </a>
+        <br />
+        NPM Malaysia Postcodes:{" "}
+        <a href="https://github.com/AsyrafHussin/npm-malaysia-postcodes">
+          https://github.com/AsyrafHussin/npm-malaysia-postcodes
+        </a>
+        <br />
+        Make API call in JS:{" "}
+        <a href="https://www.freecodecamp.org/news/make-api-calls-in-javascript/">
+          https://www.freecodecamp.org/news/make-api-calls-in-javascript/
+        </a>
+        <br />
+        Passing HTML value into JS function:{" "}
+        <a href="https://stackoverflow.com/a/5316010">
+          https://stackoverflow.com/a/5316010
+        </a>
+        <br />
+        Replace space with %20:{" "}
+        <a href="https://stackoverflow.com/a/12141288">
+          https://stackoverflow.com/a/12141288
+        </a>
+        <br />
+        Interpolate variable in string in JS:{" "}
+        <a href="https://stackoverflow.com/a/28088965">
+          https://stackoverflow.com/a/28088965
+        </a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
